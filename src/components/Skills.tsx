@@ -30,7 +30,7 @@ export default function Skills() {
     <section id="skills" className="scroll-mt-32">
       <div className="mb-12">
         <h2 className="text-3xl sm:text-4xl font-bold mb-4">Technical Arsenal</h2>
-        <p className="text-[var(--text-muted)] max-w-xl">
+        <p className="text-(--text-muted) max-w-xl">
           A blend of engineering precision and creative expression.
         </p>
       </div>
@@ -42,8 +42,8 @@ export default function Skills() {
             onClick={() => setActiveCategory(null)}
             className={`text-left px-4 py-2 rounded-lg text-sm font-medium transition-all ${
               activeCategory === null 
-                ? 'bg-[var(--text-color)] text-[var(--bg-color)]' 
-                : 'hover:bg-[var(--text-color)]/5 text-[var(--text-muted)]'
+                ? 'bg-(--text-color) text-(--bg-color)' 
+                : 'hover:bg-(--text-color)/5 text-(--text-muted)'
             }`}
           >
             All Skills
@@ -54,8 +54,8 @@ export default function Skills() {
               onClick={() => setActiveCategory(category)}
               className={`text-left px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                 activeCategory === category 
-                  ? 'bg-[var(--text-color)] text-[var(--bg-color)]' 
-                  : 'hover:bg-[var(--text-color)]/5 text-[var(--text-muted)]'
+                  ? 'bg-(--text-color) text-(--bg-color)' 
+                  : 'hover:bg-(--text-color)/5 text-(--text-muted)'
               }`}
             >
               {category}
@@ -66,7 +66,7 @@ export default function Skills() {
         {/* Skills Grid */}
         <motion.div 
           layout
-          className="flex-grow grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 auto-rows-max"
+          className="grow grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 auto-rows-max"
         >
           {filteredSkills.map(skill => (
             <motion.div

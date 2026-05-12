@@ -6,7 +6,7 @@ export default function About() {
       <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
         <div>
           <h2 className="text-3xl sm:text-4xl font-bold mb-8">Beyond the Code</h2>
-          <div className="space-y-6 text-lg text-[var(--text-muted)] leading-relaxed">
+          <div className="space-y-6 text-lg text-(--text-muted) leading-relaxed">
             <p>
               I am a first-year Computer Science student and creative developer. But titles aside, 
               I am driven by a deep curiosity for how things feel, not just how they function.
@@ -21,7 +21,7 @@ export default function About() {
               interaction models, reading about design systems, or dissecting the micro-interactions 
               of tools I use every day.
             </p>
-            <p className="text-[var(--text-color)] font-medium pt-4">
+            <p className="text-(--text-color) font-medium pt-4">
               Building thoughtful experiences, one pixel at a time.
             </p>
           </div>
@@ -36,9 +36,9 @@ export default function About() {
             transition={{ duration: 0.8, type: "spring" }}
           >
             {/* Placeholder for an artistic portrait or abstract representation */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[var(--accent-color)]/20 to-transparent" />
-            <div className="absolute inset-4 border border-[var(--glass-border)] rounded-2xl flex items-center justify-center bg-[var(--surface-color)]/30 backdrop-blur-sm">
-              <span className="font-heading text-[var(--text-muted)] tracking-widest uppercase text-sm">Creative Space</span>
+            <div className="absolute inset-0 bg-linear-to-br from-(--accent-color)/20 to-transparent" />
+            <div className="absolute inset-4 border border-(--glass-border) rounded-2xl flex items-center justify-center bg-(--surface-color)/30 backdrop-blur-sm">
+              <span className="font-heading text-(--text-muted) tracking-widest uppercase text-sm">Creative Space</span>
             </div>
           </motion.div>
           <motion.div 

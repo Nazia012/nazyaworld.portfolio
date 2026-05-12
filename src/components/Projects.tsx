@@ -11,7 +11,7 @@ const PROJECTS = [
     tech: ['React', 'TypeScript', 'TailwindCSS', 'Framer Motion', 'Google Gemini API'],
     github: 'https://github.com/Nazia012/studentOS-AI.git',
     live: '#',
-    color: 'from-[var(--accent-color)]/60 to-[var(--accent-color)]/10',
+    color: 'from-(--accent-color)/60 to-(--accent-color)/10',
     hackathon: 'Built at Hack Bramha: Hack Days',
     details: {
       problem: 'Students struggle with "exam paralysis," caused by overwhelming amounts of unstructured data and generic, unhelpful academic advice.',
@@ -28,7 +28,7 @@ const PROJECTS = [
     tech: ['Python', 'Problem Solving', 'Data Basics'],
     github: 'https://github.com/Nazia012/ai-ml-journey.git',
     live: '#',
-    color: 'from-[var(--accent-color)]/40 to-transparent',
+    color: 'from-(--accent-color)/40 to-transparent',
     details: {
       problem: 'AI and Machine Learning can be overwhelming to start without a strong grasp of Python and logical thinking.',
       approach: 'Following a hands-on roadmap to master Python fundamentals, math for ML, and data libraries.',
@@ -43,7 +43,7 @@ const PROJECTS = [
     tech: ['React', 'CSS Modules', 'Context API'],
     github: 'https://github.com/Sumeet-basfore/BharatQuest.git',
     live: '#',
-    color: 'from-[var(--accent-color)]/50 to-[var(--accent-color)]/5',
+    color: 'from-(--accent-color)/50 to-(--accent-color)/5',
     details: {
       problem: 'The previous gamified aesthetic undermined the seriousness of scam warning alerts.',
       approach: 'Overhauled the architecture to introduce a professional, realistic security-focused interface and a robust settings framework.',
@@ -62,7 +62,7 @@ export default function Projects() {
       <div className="flex items-end justify-between mb-12">
         <div>
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">Selected Work</h2>
-          <p className="text-[var(--text-muted)] max-w-xl">
+          <p className="text-(--text-muted) max-w-xl">
             A collection of digital experiences focusing on clean interfaces, robust architecture, and thoughtful interactions.
           </p>
         </div>
@@ -78,23 +78,23 @@ export default function Projects() {
           >
 
 
-            <div className="relative z-10 flex-grow flex flex-col">
-              <h3 className="text-xl font-bold mb-3 group-hover:text-[var(--accent-color)] transition-colors">
+            <div className="relative z-10 grow flex flex-col">
+              <h3 className="text-xl font-bold mb-3 group-hover:text-(--accent-color) transition-colors">
                 {project.title}
               </h3>
-              <p className="text-sm text-[var(--text-muted)] mb-6 flex-grow">
+              <p className="text-sm text-(--text-muted) mb-6 grow">
                 {project.description}
               </p>
 
               <div className="flex flex-wrap gap-2 mb-6">
                 {project.tech.map((t) => (
-                  <span key={t} className="text-xs px-2.5 py-1 rounded-full bg-[var(--text-color)]/5 text-[var(--text-muted)]">
+                  <span key={t} className="text-xs px-2.5 py-1 rounded-full bg-(--text-color)/5 text-(--text-muted)">
                     {t}
                   </span>
                 ))}
               </div>
 
-              <div className="flex items-center text-sm font-medium text-[var(--accent-color)] opacity-0 group-hover:opacity-100 transition-opacity -translate-x-4 group-hover:translate-x-0 duration-300">
+              <div className="flex items-center text-sm font-medium text-(--accent-color) opacity-0 group-hover:opacity-100 transition-opacity -translate-x-4 group-hover:translate-x-0 duration-300">
                 View Case Study <ChevronRight size={16} className="ml-1" />
               </div>
             </div>
@@ -108,7 +108,7 @@ export default function Projects() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/40 backdrop-blur-sm"
+            className="fixed inset-0 z-100 flex items-center justify-center p-4 sm:p-6 bg-black/40 backdrop-blur-sm"
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
@@ -119,43 +119,43 @@ export default function Projects() {
             >
               <button
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-6 right-6 p-2 rounded-full bg-[var(--text-color)]/5 hover:bg-[var(--text-color)]/10 transition-colors"
+                className="absolute top-6 right-6 p-2 rounded-full bg-(--text-color)/5 hover:bg-(--text-color)/10 transition-colors"
               >
                 <X size={20} />
               </button>
 
               <div className="max-w-2xl">
                 <h2 className="text-4xl font-bold mb-4">{selectedProject.title}</h2>
-                <p className="text-xl text-[var(--text-muted)] mb-8">{selectedProject.description}</p>
+                <p className="text-xl text-(--text-muted) mb-8">{selectedProject.description}</p>
 
                 <div className="flex gap-4 mb-12">
-                  <a href={selectedProject.github} className="flex items-center gap-2 px-5 py-2.5 bg-[var(--text-color)] text-[var(--bg-color)] rounded-full text-sm font-medium hover:scale-105 transition-transform">
+                  <a href={selectedProject.github} className="flex items-center gap-2 px-5 py-2.5 bg-(--text-color) text-(--bg-color) rounded-full text-sm font-medium hover:scale-105 transition-transform">
                     <GitBranch size={16} /> GitHub
                   </a>
-                  <a href={selectedProject.live} className="flex items-center gap-2 px-5 py-2.5 border border-[var(--glass-border)] rounded-full text-sm font-medium hover:bg-[var(--text-color)]/5 transition-colors">
+                  <a href={selectedProject.live} className="flex items-center gap-2 px-5 py-2.5 border border-(--glass-border) rounded-full text-sm font-medium hover:bg-(--text-color)/5 transition-colors">
                     <ExternalLink size={16} /> Live Demo
                   </a>
                 </div>
 
                 <div className="space-y-10">
                   <section>
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-[var(--text-muted)] mb-3">The Problem</h4>
+                    <h4 className="text-sm font-bold uppercase tracking-wider text-(--text-muted) mb-3">The Problem</h4>
                     <p className="leading-relaxed">{selectedProject.details.problem}</p>
                   </section>
 
                   <section>
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-[var(--text-muted)] mb-3">Approach & Process</h4>
+                    <h4 className="text-sm font-bold uppercase tracking-wider text-(--text-muted) mb-3">Approach & Process</h4>
                     <p className="leading-relaxed">{selectedProject.details.approach}</p>
                   </section>
 
                   <section>
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-[var(--text-muted)] mb-3">Final Result</h4>
+                    <h4 className="text-sm font-bold uppercase tracking-wider text-(--text-muted) mb-3">Final Result</h4>
                     <p className="leading-relaxed">{selectedProject.details.result}</p>
                   </section>
 
-                  <section className="p-6 rounded-2xl bg-[var(--accent-color)]/5 border border-[var(--accent-color)]/10">
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-[var(--accent-color)] mb-3">Reflection</h4>
-                    <p className="leading-relaxed text-[var(--text-color)]">{selectedProject.details.reflection}</p>
+                  <section className="p-6 rounded-2xl bg-(--accent-color)/5 border border-(--accent-color)/10">
+                    <h4 className="text-sm font-bold uppercase tracking-wider text-(--accent-color) mb-3">Reflection</h4>
+                    <p className="leading-relaxed text-(--text-color)">{selectedProject.details.reflection}</p>
                   </section>
                 </div>
               </div>

@@ -27,7 +27,7 @@ export default function CreativePortfolio() {
         <h1 className="text-6xl sm:text-7xl lg:text-8xl font-bold tracking-tighter mb-6">
           Beyond the Code.
         </h1>
-        <p className="text-xl sm:text-2xl text-[var(--text-muted)] max-w-2xl mx-auto leading-relaxed">
+        <p className="text-xl sm:text-2xl text-(--text-muted) max-w-2xl mx-auto leading-relaxed">
           Exploring dimensions through 3D visualization, video editing, and digital design.
         </p>
       </motion.div>
@@ -48,11 +48,11 @@ export default function CreativePortfolio() {
           </div>
           <div className="relative z-10">
             <div className="flex items-center gap-2 text-sm font-semibold tracking-widest uppercase mb-2">
-              <span className="w-2 h-2 rounded-full bg-[var(--text-color)]" />
+              <span className="w-2 h-2 rounded-full bg-(--text-color)" />
               3D Visuals
             </div>
             <h3 className="text-3xl font-bold">Abstract Geometry</h3>
-            <p className="text-[var(--text-muted)] mt-2">Blender • Cinematic Lighting • Texturing</p>
+            <p className="text-(--text-muted) mt-2">Blender • Cinematic Lighting • Texturing</p>
           </div>
         </motion.div>
 
@@ -64,11 +64,11 @@ export default function CreativePortfolio() {
           <div className="absolute inset-0 bg-neutral-900/10 group-hover:bg-transparent transition-colors z-0" />
           <div className="relative z-10">
             <div className="flex items-center gap-2 text-sm font-semibold tracking-widest uppercase mb-2">
-              <span className="w-2 h-2 rounded-full bg-[var(--text-color)]" />
+              <span className="w-2 h-2 rounded-full bg-(--text-color)" />
               Motion / Video
             </div>
             <h3 className="text-2xl font-bold">Showreel 2026</h3>
-            <p className="text-[var(--text-muted)] mt-2">Premiere Pro • After Effects</p>
+            <p className="text-(--text-muted) mt-2">Premiere Pro • After Effects</p>
           </div>
         </motion.div>
 
@@ -80,11 +80,11 @@ export default function CreativePortfolio() {
           <div className="absolute inset-0 bg-neutral-900/10 group-hover:bg-transparent transition-colors z-0" />
           <div className="relative z-10">
             <div className="flex items-center gap-2 text-sm font-semibold tracking-widest uppercase mb-2">
-              <span className="w-2 h-2 rounded-full bg-[var(--text-color)]" />
+              <span className="w-2 h-2 rounded-full bg-(--text-color)" />
               UI / UX
             </div>
             <h3 className="text-2xl font-bold">Concept Dashboards</h3>
-            <p className="text-[var(--text-muted)] mt-2">Figma • Interaction Design</p>
+            <p className="text-(--text-muted) mt-2">Figma • Interaction Design</p>
           </div>
         </motion.div>
 
@@ -96,11 +96,11 @@ export default function CreativePortfolio() {
           <div className="absolute inset-0 bg-neutral-900/10 group-hover:bg-transparent transition-colors z-0" />
           <div className="relative z-10">
             <div className="flex items-center gap-2 text-sm font-semibold tracking-widest uppercase mb-2">
-              <span className="w-2 h-2 rounded-full bg-[var(--text-color)]" />
+              <span className="w-2 h-2 rounded-full bg-(--text-color)" />
               Graphic Design
             </div>
             <h3 className="text-3xl font-bold">Brand Identity & Typography</h3>
-            <p className="text-[var(--text-muted)] mt-2">Photoshop • Illustrator • Spatial Design</p>
+            <p className="text-(--text-muted) mt-2">Photoshop • Illustrator • Spatial Design</p>
           </div>
         </motion.div>
       </motion.div>
