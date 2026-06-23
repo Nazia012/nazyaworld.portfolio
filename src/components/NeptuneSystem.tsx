@@ -6,6 +6,7 @@ import * as THREE from 'three';
 interface NeptuneSystemProps {
   viewState: 'hero' | 'orbit' | 'moon';
   activeMoon: 'triton' | 'proteus' | 'nereid' | 'larissa' | null;
+  hoveredMoon: 'triton' | 'proteus' | 'nereid' | 'larissa' | null;
   onMoonSelect: (moon: 'triton' | 'proteus' | 'nereid' | 'larissa' | null) => void;
   setHoverText: (text: string | null) => void;
   scrollProgress: number;
@@ -26,11 +27,13 @@ function CameraController({
   moonPositions,
   viewState,
   activeMoon,
+  hoveredMoon,
 }: {
   scrollProgress: number;
   moonPositions: Record<string, THREE.Vector3>;
   viewState: 'hero' | 'orbit' | 'moon';
   activeMoon: 'triton' | 'proteus' | 'nereid' | 'larissa' | null;
+  hoveredMoon: 'triton' | 'proteus' | 'nereid' | 'larissa' | null;
 }) {
   const { camera } = useThree();
   const currentParallax = useRef({ x: 0, y: 0 });
@@ -57,16 +60,24 @@ function CameraController({
       const pathPoint = cameraPath.getPointAt(scrollProgress);
       targetCamPos.copy(pathPoint);
       
-      // Interpolate lookAt focus targets
-      targetLookAt.set(0, 0, 0); // Focus Neptune Core
-      if (scrollProgress >= 0.2 && scrollProgress < 0.4) {
-        targetLookAt.copy(moonPositions.triton);
-      } else if (scrollProgress >= 0.4 && scrollProgress < 0.6) {
-        targetLookAt.copy(moonPositions.proteus);
-      } else if (scrollProgress >= 0.6 && scrollProgress < 0.8) {
-        targetLookAt.copy(moonPositions.nereid);
-      } else if (scrollProgress >= 0.8) {
-        targetLookAt.copy(moonPositions.larissa);
+      // If a moon is hovered, zoom camera closer and target it
+      if (hoveredMoon && moonPositions[hoveredMoon]) {
+        const moonPos = moonPositions[hoveredMoon];
+        const zoomOffset = new THREE.Vector3(moonPos.x + 1.8, moonPos.y + 0.4, moonPos.z + 2.2);
+        targetCamPos.lerp(zoomOffset, 0.35);
+        targetLookAt.copy(moonPos);
+      } else {
+        // Interpolate lookAt focus targets
+        targetLookAt.set(0, 0, 0); // Focus Neptune Core
+        if (scrollProgress >= 0.2 && scrollProgress < 0.4) {
+          targetLookAt.copy(moonPositions.triton);
+        } else if (scrollProgress >= 0.4 && scrollProgress < 0.6) {
+          targetLookAt.copy(moonPositions.proteus);
+        } else if (scrollProgress >= 0.6 && scrollProgress < 0.8) {
+          targetLookAt.copy(moonPositions.nereid);
+        } else if (scrollProgress >= 0.8) {
+          targetLookAt.copy(moonPositions.larissa);
+        }
       }
     }
 
@@ -86,6 +97,7 @@ function CameraController({
 export default function NeptuneSystem({
   viewState,
   activeMoon,
+  hoveredMoon,
   onMoonSelect,
   setHoverText,
   scrollProgress,
@@ -171,6 +183,7 @@ export default function NeptuneSystem({
           roughness={0.9}
           posRef={posRefs.current.triton}
           activeMoon={activeMoon}
+          hoveredMoon={hoveredMoon}
           viewState={viewState}
           onClick={() => onMoonSelect('triton')}
           onPointerOver={() => setHoverText('TRITON // EXPLORE VIDEO')}
@@ -187,6 +200,7 @@ export default function NeptuneSystem({
           isIrregular
           posRef={posRefs.current.proteus}
           activeMoon={activeMoon}
+          hoveredMoon={hoveredMoon}
           viewState={viewState}
           onClick={() => onMoonSelect('proteus')}
           onPointerOver={() => setHoverText('PROTEUS // VIEW GRAPHICS')}
@@ -204,6 +218,7 @@ export default function NeptuneSystem({
           roughness={0.1}
           posRef={posRefs.current.nereid}
           activeMoon={activeMoon}
+          hoveredMoon={hoveredMoon}
           viewState={viewState}
           onClick={() => onMoonSelect('nereid')}
           onPointerOver={() => setHoverText('NEREID // INSPECT BUILDS')}
@@ -220,6 +235,7 @@ export default function NeptuneSystem({
           roughness={0.5}
           posRef={posRefs.current.larissa}
           activeMoon={activeMoon}
+          hoveredMoon={hoveredMoon}
           viewState={viewState}
           onClick={() => onMoonSelect('larissa')}
           onPointerOver={() => setHoverText('LARISSA // DIGITAL ART')}
@@ -231,6 +247,7 @@ export default function NeptuneSystem({
           moonPositions={moonPositions}
           viewState={viewState}
           activeMoon={activeMoon}
+          hoveredMoon={hoveredMoon}
         />
       </Canvas>
     </div>
@@ -266,6 +283,7 @@ interface MoonProps {
   isIrregular?: boolean;
   posRef: THREE.Vector3;
   activeMoon: string | null;
+  hoveredMoon: string | null;
   viewState: string;
   onClick: () => void;
   onPointerOver: () => void;
@@ -283,6 +301,7 @@ function Moon({
   isIrregular = false,
   posRef,
   activeMoon,
+  hoveredMoon,
   viewState,
   onClick,
   onPointerOver,
@@ -307,7 +326,12 @@ function Moon({
     const z = Math.sin(angle) * radius;
 
     // Smoothly scale down opacity/mesh size of other moons when one is active
-    const targetScale = activeMoon === null ? 1 : (activeMoon === name ? 1.3 : 0.0);
+    let targetScale = 1;
+    if (activeMoon !== null) {
+      targetScale = activeMoon === name ? 1.3 : 0.0;
+    } else if (hoveredMoon !== null) {
+      targetScale = hoveredMoon === name ? 1.6 : 0.5; // Zoom hovered moon, shrink others
+    }
     currentScale.current = THREE.MathUtils.lerp(currentScale.current, targetScale, 0.08);
 
     if (groupRef.current) {

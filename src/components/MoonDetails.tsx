@@ -55,16 +55,16 @@ function TiltCard({ children, className = '', onClick }: TiltCardProps) {
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    
+
     // Normalize coordinates (-0.5 to 0.5)
     const normalizedX = (x / rect.width) - 0.5;
     const normalizedY = (y / rect.height) - 0.5;
-    
+
     // Max tilt angles
     const maxTilt = 8;
     const tiltX = -normalizedY * maxTilt;
     const tiltY = normalizedX * maxTilt;
-    
+
     setTransformStyle(`perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.015)`);
   };
 
@@ -239,7 +239,7 @@ export default function MoonDetails({ activeMoon, onBack }: MoonDetailsProps) {
                 <h4 className="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-2">Releases & Reels</h4>
                 <div className="space-y-4 max-h-[300px] overflow-y-auto pr-2 scrollbar-thin">
                   {(current.items as VideoProject[]).map((item) => (
-                    <TiltCard 
+                    <TiltCard
                       key={item.id}
                       onClick={() => setVideoModalUrl(item.url)}
                       className="group flex gap-4 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-blue-500/30 hover:bg-blue-950/10 transition-all cursor-pointer items-center"
@@ -263,9 +263,9 @@ export default function MoonDetails({ activeMoon, onBack }: MoonDetailsProps) {
             {activeMoon === 'proteus' && current.before && current.after && current.gallery && (
               <div className="space-y-6">
                 <h4 className="font-mono text-xs uppercase tracking-widest text-neutral-500">Visual Slider // Drag to Reveal</h4>
-                
+
                 {/* Working Before/After Slider */}
-                <div 
+                <div
                   ref={sliderRef}
                   onMouseMove={handleMouseMove}
                   onTouchMove={handleTouchMove}
@@ -273,9 +273,9 @@ export default function MoonDetails({ activeMoon, onBack }: MoonDetailsProps) {
                 >
                   {/* Before Image */}
                   <img src={current.before} alt="Original" className="absolute inset-0 w-full h-full object-cover pointer-events-none" />
-                  
+
                   {/* After Image (clipped) */}
-                  <div 
+                  <div
                     className="absolute inset-0 overflow-hidden pointer-events-none"
                     style={{ clipPath: `polygon(0 0, ${beforeAfterPos}% 0, ${beforeAfterPos}% 100%, 0 100%)` }}
                   >
@@ -283,7 +283,7 @@ export default function MoonDetails({ activeMoon, onBack }: MoonDetailsProps) {
                   </div>
 
                   {/* Slider Line & Handle */}
-                  <div 
+                  <div
                     className="absolute top-0 bottom-0 w-[2px] bg-blue-500 shadow-[0_0_8px_#3b82f6] pointer-events-none"
                     style={{ left: `${beforeAfterPos}%` }}
                   >
@@ -340,7 +340,7 @@ export default function MoonDetails({ activeMoon, onBack }: MoonDetailsProps) {
                     <TiltCard key={idx} className="relative group rounded-lg overflow-hidden border border-white/5 hover:border-blue-500/30 transition-all cursor-pointer">
                       <img src={img} alt="Render" className="w-full aspect-video sm:aspect-square object-cover group-hover:scale-105 transition-transform duration-500" />
                       <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 text-center">
-                        <span className="text-[10px] font-mono text-blue-300">RENDER_LARISSA_#{idx+103}</span>
+                        <span className="text-[10px] font-mono text-blue-300">RENDER_LARISSA_#{idx + 103}</span>
                       </div>
                     </TiltCard>
                   ))}
@@ -373,7 +373,7 @@ export default function MoonDetails({ activeMoon, onBack }: MoonDetailsProps) {
               >
                 <X size={20} />
               </button>
-              
+
               <video
                 src={videoModalUrl}
                 controls

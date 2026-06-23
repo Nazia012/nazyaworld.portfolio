@@ -34,19 +34,17 @@ export default function CustomCursor({ hoverText }: CustomCursorProps) {
       }}
     >
       {/* Central Point */}
-      <div 
-        className={`w-2.5 h-2.5 rounded-full bg-cyan-400 transition-all duration-300 ${
-          isHovered ? 'scale-150 bg-white shadow-[0_0_10px_#22d3ee]' : ''
-        }`} 
+      <div
+        className={`w-2.5 h-2.5 rounded-full bg-cyan-400 transition-all duration-300 ${isHovered ? 'scale-150 bg-white shadow-[0_0_10px_#22d3ee]' : ''
+          }`}
       />
 
       {/* Radar Ring */}
       <div
-        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-500/40 transition-all duration-500 ease-out flex items-center justify-center ${
-          isHovered 
-            ? 'w-24 h-24 bg-cyan-950/10 backdrop-blur-[2px] border-cyan-400/80 scale-100 rotate-45' 
+        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-500/40 transition-all duration-500 ease-out flex items-center justify-center ${isHovered
+            ? 'w-24 h-24 bg-cyan-950/10 backdrop-blur-[2px] border-cyan-400/80 scale-100 rotate-45'
             : 'w-6 h-6 border-transparent scale-50 rotate-0'
-        }`}
+          }`}
       >
         {/* Radar Crosshairs */}
         {isHovered && (

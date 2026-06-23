@@ -25,6 +25,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, [theme]);
 
+  // Force dark mode in creative (beyond) mode
+  useEffect(() => {
+    if (mode === 'beyond') {
+      setTheme('dark');
+    }
+  }, [mode]);
+
   const toggleMode = () => {
     setMode((prev) => (prev === 'work' ? 'beyond' : 'work'));
   };

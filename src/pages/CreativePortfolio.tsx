@@ -1,7 +1,47 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import NeptuneSystem from '../components/NeptuneSystem';
 import MoonDetails from '../components/MoonDetails';
+
+function DockItem({
+  children,
+  mouseY,
+  onClick,
+  onMouseEnter,
+  onMouseLeave,
+  className,
+}: {
+  children: React.ReactNode;
+  mouseY: any;
+  onClick: () => void;
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
+  className: string;
+}) {
+  const ref = useRef<HTMLButtonElement>(null);
+
+  const distance = useTransform(mouseY, (val: number) => {
+    const bounds = ref.current?.getBoundingClientRect() ?? { y: 0, height: 0 };
+    const centerY = bounds.y + bounds.height / 2;
+    return val - centerY;
+  });
+
+  const scaleTransform = useTransform(distance, [-120, 0, 120], [1, 1.5, 1]);
+  const scale = useSpring(scaleTransform, { mass: 0.1, stiffness: 200, damping: 15 });
+
+  return (
+    <motion.button
+      ref={ref}
+      onClick={onClick}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      style={{ scale, transformOrigin: 'right center' }}
+      className={className}
+    >
+      {children}
+    </motion.button>
+  );
+}
 
 type ViewState = 'hero' | 'orbit' | 'moon';
 type MoonType = 'triton' | 'proteus' | 'nereid' | 'larissa';
@@ -10,6 +50,8 @@ export default function CreativePortfolio() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [viewState, setViewState] = useState<ViewState>('hero');
   const [activeMoon, setActiveMoon] = useState<MoonType | null>(null);
+  const [hoveredMoon, setHoveredMoon] = useState<MoonType | null>(null);
+  const mouseY = useMotionValue(Infinity);
 
   // Jump to specific scroll zones when UI items are clicked
   const scrollToZone = (pct: number) => {
@@ -25,7 +67,7 @@ export default function CreativePortfolio() {
     const handleScroll = () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (docHeight <= 0) return;
-      
+
       const pct = window.scrollY / docHeight;
       setScrollProgress(pct);
 
@@ -113,8 +155,9 @@ export default function CreativePortfolio() {
           <NeptuneSystem
             viewState={viewState}
             activeMoon={activeMoon}
+            hoveredMoon={hoveredMoon}
             onMoonSelect={handleMoonSelect}
-            setHoverText={() => {}}
+            setHoverText={() => { }}
             scrollProgress={scrollProgress}
           />
         </div>
@@ -125,7 +168,7 @@ export default function CreativePortfolio() {
 
       {/* Interface Overlay layer */}
       <div className="fixed inset-0 w-full h-full z-20 pointer-events-none flex flex-col justify-between p-8 sm:p-12 select-none">
-        
+
         {/* Top Header */}
         <header className="flex justify-between items-start pointer-events-auto">
           <div className="font-mono text-[10px] text-neutral-500 space-y-1">
@@ -137,38 +180,69 @@ export default function CreativePortfolio() {
           </div>
         </header>
 
-        {/* State 1: Hero Landing */}
-        <AnimatePresence>
-          {viewState === 'hero' && !showAbout && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+        {/* State 1: Hero Landing or Hovered Moon Details */}
+        <AnimatePresence mode="wait">
+          {hoveredMoon ? (
+            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none" key="hovered-details">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.8 }}
-                className="text-center px-4"
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="text-center px-4 max-w-2xl"
               >
                 <span className="font-mono text-xs sm:text-sm tracking-[0.4em] text-blue-500 uppercase mb-4 block">
-                  creative portfolio
+                  {hoveredMoon === 'triton' && 'Triton // Video Editing & Motion Graphics'}
+                  {hoveredMoon === 'proteus' && 'Proteus // Photo Editing & Graphic Design'}
+                  {hoveredMoon === 'nereid' && 'Nereid // Web Development & UI/UX'}
+                  {hoveredMoon === 'larissa' && 'Larissa // Digital Art & Generative Works'}
                 </span>
-                <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter uppercase font-heading text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-500 animate-pulse">
-                  N-AZ1A
-                </h1>
-                <span className="font-mono text-xs sm:text-sm tracking-[0.2em] text-neutral-500 uppercase mt-4 block">
-                  Scroll Down or Click Enter to Dive
+                <h2 className="text-4xl sm:text-6xl font-black tracking-tighter uppercase font-heading text-white mb-6">
+                  {hoveredMoon}
+                </h2>
+                <p className="font-mono text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-lg mx-auto">
+                  {hoveredMoon === 'triton' && 'Cinematic color grading, heavy pacing editing, and dynamic motion graphics. The volcanic ice ridges of Triton inspire high-contrast sci-fi edits.'}
+                  {hoveredMoon === 'proteus' && 'Heavily cratered, irregular, and complex textures. Manipulating lighting, atmosphere, and high-fidelity matte painting to construct surreal alien environments.'}
+                  {hoveredMoon === 'nereid' && 'Highly reflective, fractured ice interface designs. Clean typography, complex interactive 3D elements, and smooth client transitions.'}
+                  {hoveredMoon === 'larissa' && 'Fast-orbiting, dynamic experimental art. Translating high velocity and atmospheric math into beautiful digital renders.'}
+                </p>
+                <span className="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em] mt-8 block animate-pulse">
+                  Click to Explore Portfolio Projects
                 </span>
-
-                <div className="mt-12 pointer-events-auto flex justify-center">
-                  <button
-                    onClick={handleEnterSystem}
-                    className="group relative px-8 py-4 font-mono text-sm tracking-[0.2em] uppercase text-white bg-transparent border border-blue-500/20 rounded-full hover:border-blue-500 overflow-hidden transition-all duration-300 shadow-[0_0_15px_rgba(59,130,246,0.05)] hover:shadow-[0_0_30px_rgba(59,130,246,0.2)] cursor-pointer"
-                  >
-                    <span className="relative z-10">Enter System</span>
-                    <div className="absolute inset-0 -translate-x-full group-hover:translate-x-0 bg-blue-950/40 transition-transform duration-300" />
-                  </button>
-                </div>
               </motion.div>
             </div>
+          ) : (
+            viewState === 'hero' && !showAbout && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none" key="hero-landing">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.8 }}
+                  className="text-center px-4"
+                >
+                  <span className="font-mono text-xs sm:text-sm tracking-[0.4em] text-blue-500 uppercase mb-4 block">
+                    creative portfolio
+                  </span>
+                  <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter uppercase font-heading text-transparent bg-clip-text bg-gradient-to-b from-white to-neutral-500 animate-pulse">
+                    N-AZ1A
+                  </h1>
+                  <span className="font-mono text-xs sm:text-sm tracking-[0.2em] text-neutral-500 uppercase mt-4 block">
+                    Scroll Down or Click Enter to Dive
+                  </span>
+
+                  <div className="mt-12 pointer-events-auto flex justify-center">
+                    <button
+                      onClick={handleEnterSystem}
+                      className="group relative px-8 py-4 font-mono text-sm tracking-[0.2em] uppercase text-white bg-transparent border border-blue-500/20 rounded-full hover:border-blue-500 overflow-hidden transition-all duration-300 shadow-[0_0_15px_rgba(59,130,246,0.05)] hover:shadow-[0_0_30px_rgba(59,130,246,0.2)] cursor-pointer"
+                    >
+                      <span className="relative z-10">Enter System</span>
+                      <div className="absolute inset-0 -translate-x-full group-hover:translate-x-0 bg-blue-950/40 transition-transform duration-300" />
+                    </button>
+                  </div>
+                </motion.div>
+              </div>
+            )
           )}
         </AnimatePresence>
 
@@ -276,37 +350,43 @@ export default function CreativePortfolio() {
         <span className="font-mono text-[8px] uppercase tracking-widest text-neutral-500 transform rotate-90 origin-right translate-y-[-24px] pr-2">
           Orbit Log
         </span>
-        <div className="flex flex-col gap-4 items-end pr-3 border-r border-blue-500/10">
-          <button
+        <div
+          onMouseMove={(e) => mouseY.set(e.clientY)}
+          onMouseLeave={() => mouseY.set(Infinity)}
+          className="flex flex-col gap-4 items-end pr-3 border-r border-blue-500/10"
+        >
+          <DockItem
+            mouseY={mouseY}
             onClick={() => scrollToZone(0)}
-            className={`font-mono text-xs uppercase tracking-widest transition-all cursor-pointer hover:text-white ${
-              viewState === 'hero' && !showAbout ? 'text-blue-500 font-bold' : 'text-neutral-500'
-            }`}
+            className={`font-mono text-xs uppercase tracking-widest transition-colors cursor-pointer hover:text-white ${viewState === 'hero' && !showAbout ? 'text-blue-500 font-bold' : 'text-neutral-500'
+              }`}
           >
             Core System
-          </button>
+          </DockItem>
           {moons.map((m) => (
-            <button
+            <DockItem
               key={m.id}
+              mouseY={mouseY}
               onClick={() => scrollToZone(m.pct)}
-              className={`group flex items-center gap-3 font-mono text-xs uppercase tracking-widest transition-all cursor-pointer hover:text-white ${
-                activeMoon === m.id && !showAbout ? 'text-blue-500 font-bold' : 'text-neutral-500'
-              }`}
+              onMouseEnter={() => setHoveredMoon(m.id)}
+              onMouseLeave={() => setHoveredMoon(null)}
+              className={`group flex items-center gap-3 font-mono text-xs uppercase tracking-widest transition-colors cursor-pointer hover:text-white ${activeMoon === m.id && !showAbout ? 'text-blue-500 font-bold' : 'text-neutral-500'
+                }`}
             >
               <span className="hidden group-hover:inline text-[9px] text-blue-500/80">
                 {m.cat}
               </span>
               {m.label}
-            </button>
+            </DockItem>
           ))}
-          <button
+          <DockItem
+            mouseY={mouseY}
             onClick={() => scrollToZone(0.96)}
-            className={`font-mono text-xs uppercase tracking-widest transition-all cursor-pointer hover:text-white ${
-              showAbout ? 'text-blue-500 font-bold' : 'text-neutral-500'
-            }`}
+            className={`font-mono text-xs uppercase tracking-widest transition-colors cursor-pointer hover:text-white ${showAbout ? 'text-blue-500 font-bold' : 'text-neutral-500'
+              }`}
           >
             About
-          </button>
+          </DockItem>
         </div>
       </div>
     </div>
