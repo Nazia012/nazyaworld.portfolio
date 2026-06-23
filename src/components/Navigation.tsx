@@ -16,19 +16,23 @@ export default function Navigation() {
         
         <div className="hidden sm:flex items-center gap-8 text-sm font-medium">
           <a href="#work" className="hover:text-(--accent-color) transition-colors">Work</a>
-          <a href="#skills" className="hover:text-(--accent-color) transition-colors">Skills</a>
+          {mode === 'work' && (
+            <a href="#skills" className="hover:text-(--accent-color) transition-colors">Skills</a>
+          )}
           <a href="#about" className="hover:text-(--accent-color) transition-colors">About</a>
           <a href="/resume.pdf" target="_blank" className="hover:text-(--accent-color) transition-colors">Resume</a>
         </div>
 
         <div className="flex items-center gap-4">
-          <button 
-            onClick={toggleTheme}
-            className="p-2.5 rounded-full border border-(--glass-border) bg-(--surface-color) hover:bg-opacity-80 transition-all text-(--text-color)"
-            aria-label="Toggle Theme"
-          >
-            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
-          </button>
+          {mode === 'work' && (
+            <button 
+              onClick={toggleTheme}
+              className="p-2.5 rounded-full border border-(--glass-border) bg-(--surface-color) hover:bg-opacity-80 transition-all text-(--text-color)"
+              aria-label="Toggle Theme"
+            >
+              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
+          )}
 
           <button 
             onClick={toggleMode}
